@@ -1,0 +1,26 @@
+<div class="sidebar">
+    <a href="{% url 'todo:task-list' %}" class="brand">
+        <span class="brand-icon">✓</span>
+        <span>
+            <span class="brand-title">Task Manager</span>
+            <span class="brand-subtitle">Organize your day</span>
+        </span>
+    </a>
+
+    <hr class="sidebar-divider">
+
+    <ul class="nav nav-pills flex-column">
+        <li>
+            <a href="{% url 'todo:task-list' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'task-list' %}active{% endif %}">
+                <span class="me-2">✓</span> Tasks
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'todo:tag-list' %}"
+               class="nav-link {% if request.resolver_match.url_name == 'tag-list' %}active{% endif %}">
+                <span class="me-2">#</span> Tags
+            </a>
+        </li>
+    </ul>
+</div>

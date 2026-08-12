@@ -1,0 +1,95 @@
+
+{% extends "base.html" %}
+
+{% block title %}Tarefas | Task Manager{% endblock %}
+
+{% block content %}
+<div class="page-header d-flex justify-content-between align-items-center">
+    <div>
+        <h1 class="page-title">My Tasks</h1>
+        <p class="page-subtitle">Track what needs to be done.</p>
+    </div>
+
+    <a href="{% url 'todo:task-create' %}" class="btn btn-primary px-3">
+        + New Task
+    </a>
+</div>
+
+{% for task in tasks %}
+    <div class="task-card {% if task.is_done %}done{% endif %}">
+        <div class="row g-3 align-items-start">
+            <div class="col-lg-8">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <h2 class="task-title {% if task.is_done %}text-decoration-line-through{% endif %}">
+                        {{ task.content }}
+                    </h2>
+
+                    {% if task.is_done %}
+                        <span class="badge bg-success-subtle text-success status-badge">Done</span>
+                    {% else %}
+                        <span class="badge bg-warning-subtle text-warning-emphasis status-badge">Pending</span>
+                    {% endif %}
+                </div>
+
+                <div class="task-meta mb-2">
+                    <strong>Created:</strong>
+                    {{ task.created_at|date:"d/m/Y H:i" }}
+                </div>
+
+                <div class="task-meta mb-3">
+                    <strong>Deadline:</strong>
+                    {% if task.deadline %}
+                        {{ task.deadline|date:"d/m/Y H:i" }}
+                    {% else %}
+                        No deadline defined
+                    {% endif %}
+                </div>
+
+                <div>
+                    <strong class="small text-secondary me-1">Tags:</strong>
+                    {% for tag in task.tags.all %}
+                        <span class="tag-badge d-inline-block me-1 mb-1">#{{ tag.name }}</span>
+                    {% empty %}
+                        <span class="text-muted small">No tags</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="action-group">
+                    {% if task.is_done %}
+                        <a href="{% url 'todo:task-toggle' task.pk %}"
+                           class="btn btn-outline-warning btn-sm">
+                            ↶ Undo
+                        </a>
+                    {% else %}
+                        <a href="{% url 'todo:task-toggle' task.pk %}"
+                           class="btn btn-outline-success btn-sm">
+                            ✓ Complete
+                        </a>
+                    {% endif %}
+
+                    <a href="{% url 'todo:task-update' task.pk %}"
+                       class="btn btn-outline-primary btn-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'todo:task-delete' task.pk %}"
+                       class="btn btn-outline-danger btn-sm">
+                        Delete
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <div class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h2 class="h5 fw-bold">No tasks here</h2>
+        <p class="text-muted mb-4">Get started by creating your first task.</p>
+        <a href="{% url 'todo:task-create' %}" class="btn btn-primary">
+            + New Task
+        </a>
+    </div>
+{% endfor %}
+{% endblock %}
