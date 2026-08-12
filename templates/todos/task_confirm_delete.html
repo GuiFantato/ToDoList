@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Delete Task | Task Manager{% endblock %}
+
+{% block content %}
+<div class="confirm-card">
+    <span class="badge bg-danger-subtle text-danger status-badge mb-3">Attention</span>
+    <h1 class="h3 fw-bold">Delete task?</h1>
+    <p class="text-muted">
+        Are you sure you want to delete <strong>{{ object.content }}</strong>?
+        This action cannot be undone.
+    </p>
+
+    <form method="post" class="d-flex gap-2 mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, delete</button>
+        <a href="{% url 'todo:task-list' %}" class="btn btn-light border">Cancel</a>
+    </form>
+</div>
+{% endblock %}
